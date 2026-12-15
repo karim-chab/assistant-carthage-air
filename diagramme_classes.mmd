@@ -1,0 +1,55 @@
+classDiagram
+direction LR
+
+class App {
+  <<app.py>>
+  +charger_agent()
+}
+
+class Evaluateur {
+  <<evaluer.py>>
+  +evaluer(scenario)
+}
+
+class Agent {
+  <<agent.py>>
+  +repondre(passager, question) Reponse
+}
+
+class Reponse {
+  +texte : str
+  +trace : list
+  +erreur : str
+}
+
+class Outils {
+  <<outils.py>>
+  -passager_connecte : str
+  +rechercher_politique(question)
+  +consulter_mes_vols()
+  +rechercher_vols(depart, arrivee, date)
+  +meteo_destination(ville, date)
+  +calculer_cout_modification(famille, prix_paye, nouveau_prix)
+}
+
+class ChatGroq {
+  <<LLM>>
+}
+class Chroma {
+  <<RAG>>
+}
+class SQLite {
+  <<base de données>>
+}
+class OpenMeteo {
+  <<API>>
+}
+
+App ..> Agent
+Evaluateur ..> Agent
+Agent ..> Reponse : crée
+Agent *-- ChatGroq
+Agent o-- Outils
+Outils ..> Chroma
+Outils ..> SQLite
+Outils ..> OpenMeteo
